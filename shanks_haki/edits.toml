@@ -1,0 +1,27 @@
+# Base Shanks (entry 97) whose haki-gated section 12 swaps always pass: the haki condition is dropped, the
+# variants' own second condition (where one exists) stays as it is. 107 rows gated on 0x7530, 15 on 0x7531 and
+# one row (122) on 0x7531 as cond2; 0xffffffff in cond/cond2 means "no condition" (wiki/game/burst.md,
+# "Section 12's condition evaluator and entry 66").
+
+[mod]
+id = "shanks_haki"
+name = "Shanks: haki charge attacks always"
+creator = "acedonuts"
+
+[moveset]
+entry = 97
+register_on = ["shanks"]
+
+[[moveset.set]]            # haki rows (condition parameter 6 or 7 == 1) -> always (0xffffffff)
+section = 12
+where = { w6 = [0x7530, 0x7531] }
+set = { w6 = 0xffffffff }
+
+[[moveset.set]]            # the one row gated on parameter 7 as cond2 (row 122) -> always, cond 0x242 kept
+section = 12
+where = { w7 = [0x7530, 0x7531] }
+set = { w7 = 0xffffffff }
+
+# CRC32 of each vanilla entry these edits read; the patcher refuses the mod if one differs.
+[vanilla]
+97 = 0x402c9a22

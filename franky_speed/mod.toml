@@ -1,0 +1,10 @@
+[mod]
+id = "franky_speed"
+name = "Franky: N and C attacks 1.2x faster"
+creator = "acedonuts"
+
+[uses]
+plugins = ["oppw4_modkit"]
+
+[entry]
+lua = "mod.lua"

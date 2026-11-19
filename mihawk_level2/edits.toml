@@ -1,0 +1,46 @@
+# Mihawk level 2 charges always, and C1 (move 0x3cf1) breaks armor.
+# C1's two hits name entry 64 rows 0x3cf0 and 0x3cf1, which 0x3cf5 and 0x3cf6 also name, so C1 gets copies.
+
+[mod]
+id = "mihawk_level2"
+name = "Mihawk: level 2 charge always, C1 breaks armor"
+creator = "acedonuts"
+
+[moveset]
+entry = 82
+register_on = ["mihawk"]
+
+[[moveset.set]]            # level 2 rows (condition 0x264, no second condition) -> always (0x262)
+section = 12
+where = { w6 = 0x264, w7 = 0xffffffff }
+set = { w6 = 0x262 }
+
+[[moveset.set]]            # C1 hit 1 -> armor-breaking copy of entry 64 row 0x3cf0
+section = 2
+where = { w0 = 0x3cf1, w2 = 0x3cf0 }
+set = { w2 = 0x3d09 }
+
+[[moveset.set]]            # C1 hit 2 -> armor-breaking copy of entry 64 row 0x3cf1
+section = 2
+where = { w0 = 0x3cf1, w2 = 0x3cf1 }
+set = { w2 = 0x3d0a }
+
+[shared]
+register_on = ["mihawk"]
+
+[[shared.row_copy]]
+entry = 64
+from = 0x3cf0
+to = 0x3d09
+set = { w20 = 0x00200000 }
+
+[[shared.row_copy]]
+entry = 64
+from = 0x3cf1
+to = 0x3d0a
+set = { w20 = 0x00200000 }
+
+# CRC32 of each vanilla entry these edits read; the patcher refuses the mod if one differs.
+[vanilla]
+64 = 0x93cfc04b
+82 = 0xb0a6d3a9

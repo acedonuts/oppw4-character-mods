@@ -1,0 +1,22 @@
+# Jinbei: every N and C stage plays at 1.2.
+# Vanilla: all 1.0 except C4's 0x3164 (0.6) and 0x316b (0.7) (speeds.md, "Jinbe (entry 79)").
+# The 40 rows are section 5's ids 12500-12699 (N 0x30d4.., C 0x3138..); Air (12700+) and specials are unchanged.
+# Character name: upstream/oppw4-sdk/resources/character_bank/characters/jimbei.json.
+
+[mod]
+id = "jinbei_speed"
+name = "Jinbei: N and C attacks 1.2x faster"
+creator = "acedonuts"
+
+[moveset]
+entry = 79
+register_on = ["jimbei"]
+
+[[moveset.set]]
+section = 5
+where = { w0 = [0x30d4, 0x30d5, 0x30d6, 0x30d9, 0x30de, 0x30e8, 0x30ed, 0x3138, 0x3139, 0x313a, 0x313d, 0x313f, 0x3142, 0x3144, 0x3145, 0x3147, 0x314c, 0x314d, 0x314e, 0x3151, 0x3152, 0x3153, 0x3156, 0x315b, 0x315c, 0x315d, 0x3160, 0x3161, 0x3162, 0x3163, 0x3164, 0x316a, 0x316b, 0x316c, 0x316f, 0x3174, 0x3175, 0x3176, 0x3177, 0x3179] }
+set = { w5 = 0x3f99999a }
+
+# CRC32 of each vanilla entry these edits read; the patcher refuses the mod if one differs.
+[vanilla]
+79 = 0x41697ebb

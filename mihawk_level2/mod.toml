@@ -1,0 +1,10 @@
+[mod]
+id = "mihawk_level2"
+name = "Mihawk: level 2 charge always, C1 breaks armor"
+creator = "acedonuts"
+
+[uses]
+plugins = ["oppw4_modkit"]
+
+[entry]
+lua = "mod.lua"

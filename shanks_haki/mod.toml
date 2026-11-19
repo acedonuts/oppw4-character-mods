@@ -1,0 +1,10 @@
+[mod]
+id = "shanks_haki"
+name = "Shanks: haki charge attacks always"
+creator = "acedonuts"
+
+[uses]
+plugins = ["oppw4_modkit"]
+
+[entry]
+lua = "mod.lua"

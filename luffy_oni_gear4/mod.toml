@@ -1,0 +1,10 @@
+[mod]
+id = "luffy_oni_gear4"
+name = "Onigashima Luffy: Gear 4 in place of Scythe and Gavel"
+creator = "acedonuts"
+
+[uses]
+plugins = ["oppw4_modkit"]
+
+[entry]
+lua = "mod.lua"
